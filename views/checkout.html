@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--SEO_META-->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script>try{if(localStorage.getItem('ki_beauty_theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
+</head>
+<body class="bg-[#fbf8f3] dark:bg-[#100e0d] text-[#1c1917] dark:text-[#f6f1ea] transition-colors duration-300">
+  <div id="ki-header"></div>
+
+  <main class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <div class="mb-8 animate-pop">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#b5894f] mb-1">Secure Checkout</p>
+      <h1 class="text-4xl sm:text-5xl font-semibold">Complete Your Order</h1>
+    </div>
+
+    <div id="checkout-empty" class="hidden ki-card p-12 text-center">
+      <h2 class="text-3xl font-semibold mb-2">Your bag is currently empty</h2>
+      <p class="text-sm text-stone-500 dark:text-stone-400 mb-6">Add your favorite KI Beauty formulas to check out.</p>
+      <a href="/shop" class="ki-btn-primary">Return to Shop</a>
+    </div>
+
+    <div id="checkout-success" class="hidden ki-card p-8 sm:p-12 text-center animate-pop max-w-2xl mx-auto">
+      <div class="w-16 h-16 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-5">
+        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#b5894f] mb-2">Order Confirmed</p>
+      <h2 class="text-4xl font-semibold mb-2">Thank you for your ritual!</h2>
+      <p id="order-receipt-msg" class="text-stone-600 dark:text-stone-300 mb-6"></p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="/shop" class="ki-btn-primary">Continue Shopping</a>
+        <a href="/account" class="ki-btn-outline">View My Orders</a>
+      </div>
+    </div>
+
+    <div id="checkout-content" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <form id="checkout-form" class="lg:col-span-7 ki-card p-6 sm:p-8 space-y-5">
+        <h2 class="text-2xl font-semibold pb-3 border-b border-stone-900/10 dark:border-white/10">Shipping Details</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide mb-1.5">Full Name *</label>
+            <input name="customer_name" required class="ki-input" placeholder="Priya Sharma">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide mb-1.5">Email Address *</label>
+            <input name="customer_email" type="email" required class="ki-input" placeholder="priya@example.com">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wide mb-1.5">Contact No. (max 10 digits) *</label>
+          <input name="customer_contact" type="tel" maxlength="10" inputmode="numeric" pattern="[0-9]{7,10}" required class="ki-input" placeholder="9876543210">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wide mb-1.5">Full Delivery Address *</label>
+          <textarea name="shipping_address" rows="3" required class="ki-input" placeholder="Flat / House No., Street, Landmark, City, PIN"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wide mb-2">Payment Method</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <label class="flex items-center gap-2.5 p-3.5 rounded-xl border border-stone-900/15 dark:border-white/15 cursor-pointer has-[:checked]:border-[#b5894f] has-[:checked]:bg-[#b5894f]/10">
+              <input type="radio" name="payment_method" value="COD" checked class="accent-[#b5894f]">
+              <span class="text-sm font-medium">Cash on Delivery</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-3.5 rounded-xl border border-stone-900/15 dark:border-white/15 cursor-pointer has-[:checked]:border-[#b5894f] has-[:checked]:bg-[#b5894f]/10">
+              <input type="radio" name="payment_method" value="UPI" class="accent-[#b5894f]">
+              <span class="text-sm font-medium">UPI on Delivery</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-3.5 rounded-xl border border-stone-900/15 dark:border-white/15 cursor-pointer has-[:checked]:border-[#b5894f] has-[:checked]:bg-[#b5894f]/10">
+              <input type="radio" name="payment_method" value="Card" class="accent-[#b5894f]">
+              <span class="text-sm font-medium">Card on Delivery</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" id="place-order-btn" class="ki-btn-primary w-full !py-3.5">Place Order</button>
+      </form>
+
+      <aside class="lg:col-span-5 ki-card p-6 sm:p-8">
+        <h2 class="text-2xl font-semibold pb-3 border-b border-stone-900/10 dark:border-white/10 mb-5">Order Summary</h2>
+        <div id="summary-items" class="space-y-3 mb-5 max-h-80 overflow-y-auto pr-1"></div>
+        <div id="summary-totals" class="space-y-2.5 text-sm pt-4 border-t border-stone-900/10 dark:border-white/10"></div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="ki-footer"></div>
+
+  <script src="/js/app.js"></script>
+  <script>
+    (async function () {
+      const { getCartTotals, clearCart, formatINR, escapeHtml, showToast, fetchCurrentUser } = window.KI;
+      const content = document.getElementById('checkout-content');
+      const empty = document.getElementById('checkout-empty');
+      const success = document.getElementById('checkout-success');
+      const form = document.getElementById('checkout-form');
+
+      // Digits-only enforcement (max 10)
+      form.customer_contact.addEventListener('input', () => {
+        form.customer_contact.value = form.customer_contact.value.replace(/\D/g, '').slice(0, 10);
+      });
+
+      function renderSummary() {
+        const { items, subtotal, shipping, total } = getCartTotals();
+        if (!items.length) {
+          content.classList.add('hidden');
+          empty.classList.remove('hidden');
+          return false;
+        }
+        empty.classList.add('hidden');
+        content.classList.remove('hidden');
+        document.getElementById('summary-items').innerHTML = items
+          .map(
+            (i) => `
+          <div class="flex items-center gap-3">
+            <img src="${escapeHtml(i.image_url)}" alt="${escapeHtml(i.name)}" class="w-14 h-14 rounded-xl object-cover bg-[#f4ede3]">
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-semibold truncate">${escapeHtml(i.name)}</p>
+              <p class="text-xs text-stone-500 dark:text-stone-400">Qty ${i.quantity} × ${formatINR(i.price)}</p>
+            </div>
+            <span class="text-sm font-semibold">${formatINR(i.price * i.quantity)}</span>
+          </div>`
+          )
+          .join('');
+        document.getElementById('summary-totals').innerHTML = `
+          <div class="flex justify-between text-stone-600 dark:text-stone-400"><span>Subtotal</span><span>${formatINR(subtotal)}</span></div>
+          <div class="flex justify-between text-stone-600 dark:text-stone-400"><span>Shipping</span><span>${shipping === 0 ? 'Free' : formatINR(shipping)}</span></div>
+          <div class="flex justify-between text-lg font-bold pt-2 border-t border-stone-900/10 dark:border-white/10"><span>Total</span><span>${formatINR(total)}</span></div>`;
+        return true;
+      }
+
+      if (renderSummary()) {
+        const user = await fetchCurrentUser();
+        if (user) {
+          form.customer_name.value = user.name || '';
+          form.customer_email.value = user.email || '';
+          form.customer_contact.value = user.contact || '';
+          form.shipping_address.value = user.address || '';
+        }
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const { items } = getCartTotals();
+        if (!items.length) return;
+        const btn = document.getElementById('place-order-btn');
+        btn.disabled = true;
+        btn.textContent = 'Confirming order...';
+
+        try {
+          const payload = {
+            customer_name: form.customer_name.value.trim(),
+            customer_email: form.customer_email.value.trim(),
+            customer_contact: form.customer_contact.value.trim(),
+            shipping_address: form.shipping_address.value.trim(),
+            payment_method: form.payment_method.value,
+            items: items.map((i) => ({ id: i.id, quantity: i.quantity })),
+          };
+          const res = await fetch('/api/orders', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Could not place order.');
+
+          clearCart();
+          content.classList.add('hidden');
+          success.classList.remove('hidden');
+          document.getElementById('order-receipt-msg').innerHTML =
+            `Your order <strong>${escapeHtml(data.order.order_number)}</strong> for <strong>${formatINR(data.order.total)}</strong> has been confirmed and queued for dispatch.`;
+          showToast('Order placed successfully!');
+        } catch (err) {
+          showToast(err.message, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Place Order';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

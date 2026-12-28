@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Cold-Press Extraction and Lamellar Emulsion Thermodynamics Diagram">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6F1E9"/>
+      <stop offset="55%" stop-color="#EFE6D8"/>
+      <stop offset="100%" stop-color="#E5D7C2"/>
+    </linearGradient>
+    <radialGradient id="oilGlow" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#F5D996"/>
+      <stop offset="55%" stop-color="#CFA055"/>
+      <stop offset="100%" stop-color="#8C622B"/>
+    </radialGradient>
+    <radialGradient id="waterGlow" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#DCE6E8" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#A8BFC4" stop-opacity="0.72"/>
+    </radialGradient>
+    <linearGradient id="lipidLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C89F62" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#9A713C" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#C89F62" stop-opacity="0.25"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#4A3A28" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <!-- Subtle architectural grid -->
+  <g opacity="0.14" stroke="#8C6F4D" stroke-width="1">
+    <line x1="160" y1="0" x2="160" y2="720"/>
+    <line x1="640" y1="0" x2="640" y2="720"/>
+    <line x1="1120" y1="0" x2="1120" y2="720"/>
+    <line x1="0" y1="180" x2="1280" y2="180"/>
+    <line x1="0" y1="540" x2="1280" y2="540"/>
+  </g>
+
+  <!-- Left: Cold-press botanical oil droplets (<45°C) -->
+  <g transform="translate(275,355)" filter="url(#softShadow)">
+    <circle cx="0" cy="0" r="142" fill="#FFFFFF" fill-opacity="0.45" stroke="#B99765" stroke-width="1.5"/>
+    <circle cx="-40" cy="-22" r="46" fill="url(#oilGlow)"/>
+    <circle cx="48" cy="18" r="34" fill="url(#oilGlow)"/>
+    <circle cx="-12" cy="58" r="24" fill="url(#oilGlow)"/>
+    <circle cx="34" cy="-58" r="19" fill="url(#oilGlow)"/>
+    <circle cx="-78" cy="36" r="13" fill="url(#oilGlow)"/>
+    <circle cx="-54" cy="-37" r="10" fill="#FFF7DF" opacity="0.7"/>
+    <circle cx="38" cy="7" r="7" fill="#FFF7DF" opacity="0.7"/>
+  </g>
+  <text x="275" y="160" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="3.5" fill="#785A34">COLD-PRESS LIPIDS (&lt; 45°C)</text>
+  <text x="275" y="555" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="24" fill="#29231E">Tocopherols &amp; Omega 3·6·9</text>
+
+  <!-- Connector arrow 1 -->
+  <g stroke="#9A713C" stroke-width="1.8" fill="none" opacity="0.7">
+    <line x1="435" y1="355" x2="495" y2="355"/>
+    <polyline points="486,346 496,355 486,364"/>
+  </g>
+
+  <!-- Center: Lamellar Liquid-Crystal Bilayer -->
+  <g transform="translate(640,355)" filter="url(#softShadow)">
+    <rect x="-132" y="-142" width="264" height="284" rx="28" fill="#FBF8F3" fill-opacity="0.88" stroke="#B99765" stroke-width="1.5"/>
+    <!-- Alternating water & lipid crystal sheets -->
+    <g transform="translate(-96, -86)">
+      <rect x="0" y="0" width="192" height="16" rx="8" fill="url(#lipidLine)"/>
+      <rect x="0" y="28" width="192" height="22" rx="11" fill="url(#waterGlow)"/>
+      <rect x="0" y="62" width="192" height="16" rx="8" fill="url(#lipidLine)"/>
+      <rect x="0" y="90" width="192" height="22" rx="11" fill="url(#waterGlow)"/>
+      <rect x="0" y="124" width="192" height="16" rx="8" fill="url(#lipidLine)"/>
+      <rect x="0" y="152" width="192" height="22" rx="11" fill="url(#waterGlow)"/>
+    </g>
+    <!-- Polar headgroup dots -->
+    <g fill="#9A713C">
+      <circle cx="-82" cy="-78" r="4"/><circle cx="-54" cy="-78" r="4"/><circle cx="-26" cy="-78" r="4"/><circle cx="2" cy="-78" r="4"/><circle cx="30" cy="-78" r="4"/><circle cx="58" cy="-78" r="4"/><circle cx="86" cy="-78" r="4"/>
+      <circle cx="-82" cy="-16" r="4"/><circle cx="-54" cy="-16" r="4"/><circle cx="-26" cy="-16" r="4"/><circle cx="2" cy="-16" r="4"/><circle cx="30" cy="-16" r="4"/><circle cx="58" cy="-16" r="4"/><circle cx="86" cy="-16" r="4"/>
+      <circle cx="-82" cy="46" r="4"/><circle cx="-54" cy="46" r="4"/><circle cx="-26" cy="46" r="4"/><circle cx="2" cy="46" r="4"/><circle cx="30" cy="46" r="4"/><circle cx="58" cy="46" r="4"/><circle cx="86" cy="46" r="4"/>
+    </g>
+  </g>
+  <text x="640" y="160" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="3.5" fill="#785A34">LAMELLAR BILAYER (HLB 8–12)</text>
+  <text x="640" y="555" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="24" fill="#29231E">Skin-Mimetic Liquid Crystal</text>
+
+  <!-- Connector arrow 2 -->
+  <g stroke="#9A713C" stroke-width="1.8" fill="none" opacity="0.7">
+    <line x1="785" y1="355" x2="845" y2="355"/>
+    <polyline points="836,346 846,355 836,364"/>
+  </g>
+
+  <!-- Right: Microbiome-safe hurdle equilibrium -->
+  <g transform="translate(1005,355)" filter="url(#softShadow)">
+    <circle cx="0" cy="0" r="142" fill="#FFFFFF" fill-opacity="0.45" stroke="#B99765" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="98" fill="none" stroke="#9A713C" stroke-width="1.2" stroke-dasharray="5 7"/>
+    <circle cx="0" cy="0" r="56" fill="url(#waterGlow)" stroke="#8FA8AD" stroke-width="1"/>
+    <text x="0" y="8" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="28" font-weight="600" fill="#29231E">pH 5.2</text>
+    <!-- Satellite hurdle nodes -->
+    <circle cx="0" cy="-98" r="15" fill="#CFA055"/>
+    <circle cx="85" cy="49" r="15" fill="#9CB3B8"/>
+    <circle cx="-85" cy="49" r="15" fill="#8C6738"/>
+  </g>
+  <text x="1005" y="160" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="3.5" fill="#785A34">HURDLE PRESERVATION</text>
+  <text x="1005" y="555" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="24" fill="#29231E">Microbiome-Safe Balance</text>
+
+  <!-- Subtle top & bottom KI editorial marks -->
+  <text x="640" y="78" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="30" font-weight="500" letter-spacing="6" fill="#29231E">KI FORMULATION LAB</text>
+  <line x1="560" y1="96" x2="720" y2="96" stroke="#B5894F" stroke-width="1.2"/>
+  <text x="640" y="645" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="500" letter-spacing="3.2" fill="#7A6B58">EMULSION THERMODYNAMICS · ISO 16128 NATURAL ORIGIN ARCHITECTURE</text>
+</svg>

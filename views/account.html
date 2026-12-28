@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--SEO_META-->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script>try{if(localStorage.getItem('ki_beauty_theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
+</head>
+<body class="bg-[#fbf8f3] dark:bg-[#100e0d] text-[#1c1917] dark:text-[#f6f1ea] transition-colors duration-300">
+  <div id="ki-header"></div>
+
+  <main class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <!-- Guest Auth Forms -->
+    <div id="auth-view" class="hidden max-w-xl mx-auto animate-pop">
+      <div class="text-center mb-8">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#b5894f] mb-2">KI Membership</p>
+        <h1 class="text-4xl sm:text-5xl font-semibold">Welcome to KI Beauty</h1>
+        <p class="text-sm text-stone-600 dark:text-stone-400 mt-2">Sign in or register with your delivery details for effortless checkout.</p>
+      </div>
+
+      <div class="ki-card p-6 sm:p-8">
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-full bg-[#f4ede3] dark:bg-[#231f1c] mb-6">
+          <button id="tab-login" type="button" class="rounded-full py-2.5 text-sm font-semibold transition bg-stone-900 dark:bg-[#d7b27b] text-[#fbf8f3] dark:text-[#141210] cursor-pointer">Sign In</button>
+          <button id="tab-register" type="button" class="rounded-full py-2.5 text-sm font-semibold transition text-stone-600 dark:text-stone-300 cursor-pointer">Create Account</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide mb-1.5">Email Address</label>
+            <input name="email" type="email" required class="ki-input" placeholder="you@example.com">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide mb-1.5">Password</label>
+            <input name="password" type="password" required class="ki-input" placeholder="Enter your password">
+          </div>
+          <button type="submit" class="ki-btn-primary w-full !py-3">Sign In</button>
+          <p class="text-xs text-center text-stone-500 dark:text-stone-400 pt-1">
+            Store administrator? Sign in here or visit <a href="/admin" class="text-[#8c6434] dark:text-[#e5c48c] underline underline-offset-2">Admin Console</a>.
+          </p>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="hidden space-y-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide mb-1.5">Full Name *</label>
+            <input name="name" required class="ki-input" placeholder="Aarav Mehta">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide mb-1.5">Email Address *</label>
+            <input name="email" type="email" required class="ki-input" placeholder="aarav@example.com">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide mb-1.5">Contact No. (digits only, max 10 digits) *</label>
+            <input name="contact" type="tel" maxlength="10" inputmode="numeric" pattern="[0-9]{7,10}" required class="ki-input" placeholder="9876543210">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide mb-1.5">Address *</label>
+            <textarea name="address" rows="2" required class="ki-input" placeholder="House No., Street, City, PIN"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide mb-1.5">Password (secured with SHA-256) *</label>
+            <input name="password" type="password" minlength="6" required class="ki-input" placeholder="Minimum 6 characters">
+          </div>
+          <button type="submit" class="ki-btn-primary w-full !py-3">Create My Account</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Authenticated Account Dashboard -->
+    <div id="profile-view" class="hidden space-y-8 animate-pop">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-stone-900/10 dark:border-white/10">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#b5894f] mb-1">My Account</p>
+          <h1 id="profile-greeting" class="text-4xl font-semibold">Hello</h1>
+          <p id="profile-email" class="text-sm text-stone-500 dark:text-stone-400"></p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a id="profile-admin-link" href="/admin" class="hidden ki-btn-outline !py-2.5 !px-5 text-xs">Open Admin Console</a>
+          <button id="logout-btn" type="button" class="ki-btn-outline !py-2.5 !px-5 text-xs">Sign Out</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <form id="profile-form" class="lg:col-span-5 ki-card p-6 space-y-4">
+          <h2 class="text-2xl font-semibold">Profile &amp; Delivery Info</h2>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide mb-1">Full Name</label>
+            <input name="name" required class="ki-input">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide mb-1">Contact No. (max 10 digits)</label>
+            <input name="contact" type="tel" maxlength="10" inputmode="numeric" required class="ki-input">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide mb-1">Address</label>
+            <textarea name="address" rows="3" required class="ki-input"></textarea>
+          </div>
+          <button type="submit" class="ki-btn-primary w-full !py-2.5 text-sm">Save Changes</button>
+        </form>
+
+        <section class="lg:col-span-7 ki-card p-6">
+          <h2 class="text-2xl font-semibold mb-4">Order History</h2>
+          <div id="orders-list" class="space-y-4"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="ki-footer"></div>
+
+  <script src="/js/app.js"></script>
+  <script>
+    (async function () {
+      const { fetchCurrentUser, showToast, formatINR, escapeHtml } = window.KI;
+      const authView = document.getElementById('auth-view');
+      const profileView = document.getElementById('profile-view');
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const loginForm = document.getElementById('login-form');
+      const regForm = document.getElementById('register-form');
+      const profileForm = document.getElementById('profile-form');
+
+      // Digits-only contact enforcement
+      [regForm.contact, profileForm.contact].forEach((input) => {
+        input.addEventListener('input', () => {
+          input.value = input.value.replace(/\D/g, '').slice(0, 10);
+        });
+      });
+
+      const activeTabCls = 'rounded-full py-2.5 text-sm font-semibold transition bg-stone-900 dark:bg-[#d7b27b] text-[#fbf8f3] dark:text-[#141210] cursor-pointer';
+      const idleTabCls = 'rounded-full py-2.5 text-sm font-semibold transition text-stone-600 dark:text-stone-300 cursor-pointer';
+      tabLogin.addEventListener('click', () => {
+        tabLogin.className = activeTabCls;
+        tabRegister.className = idleTabCls;
+        loginForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+      });
+      tabRegister.addEventListener('click', () => {
+        tabRegister.className = activeTabCls;
+        tabLogin.className = idleTabCls;
+        regForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+      });
+
+      async function renderState(user) {
+        if (!user) {
+          authView.classList.remove('hidden');
+          profileView.classList.add('hidden');
+          return;
+        }
+        authView.classList.add('hidden');
+        profileView.classList.remove('hidden');
+        document.getElementById('profile-greeting').textContent = `Welcome, ${user.name}`;
+        document.getElementById('profile-email').textContent = `${user.email} · Role: ${user.role.toUpperCase()}`;
+        document.getElementById('profile-admin-link').classList.toggle('hidden', user.role !== 'admin');
+        profileForm.name.value = user.name || '';
+        profileForm.contact.value = user.contact || '';
+        profileForm.address.value = user.address || '';
+
+        const ordersRes = await fetch('/api/orders/mine', { credentials: 'same-origin' });
+        const { orders = [] } = await ordersRes.json();
+        const wrap = document.getElementById('orders-list');
+        if (!orders.length) {
+          wrap.innerHTML = `<div class="rounded-2xl bg-[#f4ede3]/70 dark:bg-[#221d1a] p-8 text-center">
+            <p class="text-sm text-stone-600 dark:text-stone-400 mb-4">You haven't placed any orders yet.</p>
+            <a href="/shop" class="ki-btn-primary !py-2 !px-5 text-xs">Explore Formulations</a>
+          </div>`;
+          return;
+        }
+        wrap.innerHTML = orders
+          .map(
+            (o) => `
+          <div class="rounded-2xl border border-stone-900/10 dark:border-white/10 p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="font-semibold text-sm">${escapeHtml(o.order_number)}</p>
+                <p class="text-xs text-stone-500 dark:text-stone-400">${new Date(o.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} · ${escapeHtml(o.payment_method)}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="rounded-full bg-[#b5894f]/15 text-[#8c6434] dark:text-[#e5c48c] px-3 py-1 text-xs font-semibold">${escapeHtml(o.status)}</span>
+                <span class="font-bold text-sm">${formatINR(o.total)}</span>
+              </div>
+            </div>
+            <div class="text-xs text-stone-600 dark:text-stone-400 space-y-1 pt-2 border-t border-stone-900/8 dark:border-white/8">
+              ${(o.items || []).map((i) => `<p>${i.quantity}× ${escapeHtml(i.product_name)} — ${formatINR(i.price * i.quantity)}</p>`).join('')}
+            </div>
+          </div>`
+          )
+          .join('');
+      }
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+              email: loginForm.email.value.trim(),
+              password: loginForm.password.value,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Login failed');
+          showToast(data.message);
+          if (data.user.role === 'admin') {
+            window.location.href = '/admin';
+            return;
+          }
+          await fetchCurrentUser();
+          renderState(data.user);
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      });
+
+      regForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          const res = await fetch('/api/auth/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+              name: regForm.name.value.trim(),
+              email: regForm.email.value.trim(),
+              contact: regForm.contact.value.trim(),
+              address: regForm.address.value.trim(),
+              password: regForm.password.value,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Registration failed');
+          showToast(data.message);
+          await fetchCurrentUser();
+          renderState(data.user);
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      });
+
+      profileForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          const res = await fetch('/api/auth/profile', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+              name: profileForm.name.value.trim(),
+              contact: profileForm.contact.value.trim(),
+              address: profileForm.address.value.trim(),
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Update failed');
+          showToast(data.message);
+          await fetchCurrentUser();
+          renderState(data.user);
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', async () => {
+        await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+        await fetchCurrentUser();
+        showToast('Signed out');
+        renderState(null);
+      });
+
+      const user = await fetchCurrentUser();
+      renderState(user);
+    })();
+  </script>
+</body>
+</html>

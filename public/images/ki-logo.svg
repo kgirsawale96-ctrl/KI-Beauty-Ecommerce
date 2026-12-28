@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" width="220" height="56" role="img" aria-label="KI Beauty &amp; Personal Care">
+  <defs>
+    <linearGradient id="kiMarkGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D7B27B"/>
+      <stop offset="55%" stop-color="#B5894F"/>
+      <stop offset="100%" stop-color="#8A6434"/>
+    </linearGradient>
+  </defs>
+  <!-- Emblem -->
+  <g transform="translate(2, 4)">
+    <rect x="0" y="0" width="48" height="48" rx="13" fill="none" stroke="url(#kiMarkGold)" stroke-width="1.75"/>
+    <path d="M12.5 13.5 H16 V22.8 L25.2 13.5 H29.7 L20.2 22.9 L30.1 34.5 H25.5 L17.6 25.1 L16 26.6 V34.5 H12.5 V13.5 Z" fill="currentColor"/>
+    <rect x="31.8" y="18" width="3.3" height="16.5" rx="0.9" fill="url(#kiMarkGold)"/>
+    <circle cx="33.45" cy="14" r="2.2" fill="url(#kiMarkGold)"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="64" y="29" font-family="Cormorant Garamond, Georgia, serif" font-size="25" font-weight="600" letter-spacing="4" fill="currentColor">KI</text>
+  <text x="64" y="42" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="7.8" font-weight="600" letter-spacing="2.3" fill="url(#kiMarkGold)">BEAUTY &amp; CARE</text>
+</svg>

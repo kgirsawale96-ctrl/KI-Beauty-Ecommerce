@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: ki-beauty-ecommerce
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build:css
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: ./data/ki-beauty.sqlite
+      - key: SITE_URL
+        sync: false
+      - key: GOOGLE_SITE_VERIFICATION
+        sync: false
+      - key: BING_SITE_VERIFICATION
+        sync: false
+    # NOTE: Render's Free tier has an ephemeral filesystem.
+    # For permanent SQLite storage across restarts/deploys, upgrade to a Starter
+    # plan and uncomment the disk block below, then set DB_PATH=/var/data/ki-beauty.sqlite
+    # disk:
+    #   name: ki-sqlite-data
+    #   mountPath: /var/data
+    #   sizeGB: 1

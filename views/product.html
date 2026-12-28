@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--SEO_META-->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script>try{if(localStorage.getItem('ki_beauty_theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
+</head>
+<body class="bg-[#fbf8f3] dark:bg-[#100e0d] text-[#1c1917] dark:text-[#f6f1ea] transition-colors duration-300">
+  <div id="ki-header"></div>
+
+  <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <nav id="breadcrumb" class="text-xs text-stone-500 dark:text-stone-400 mb-8 flex items-center gap-2 flex-wrap"></nav>
+    <div id="product-detail" class="animate-pop">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div class="aspect-square rounded-[2rem] bg-[#f4ede3] dark:bg-[#191614] animate-pulse"></div>
+        <div class="space-y-4 py-6">
+          <div class="h-6 w-32 bg-[#f4ede3] dark:bg-[#191614] rounded-full animate-pulse"></div>
+          <div class="h-14 w-3/4 bg-[#f4ede3] dark:bg-[#191614] rounded-xl animate-pulse"></div>
+          <div class="h-28 w-full bg-[#f4ede3] dark:bg-[#191614] rounded-xl animate-pulse"></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="mt-20">
+      <h2 class="text-3xl sm:text-4xl font-semibold mb-8">Pair With These Rituals</h2>
+      <div id="related-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+  </main>
+
+  <div id="ki-footer"></div>
+
+  <script src="/js/app.js"></script>
+  <script>
+    (async function () {
+      const { escapeHtml, formatINR, addToCart, renderProductCard, bindQuickAddButtons, initReveals } = window.KI;
+      const slug = window.location.pathname.split('/').filter(Boolean).pop();
+      const res = await fetch('/api/products/' + encodeURIComponent(slug));
+      if (!res.ok) {
+        window.location.replace('/shop');
+        return;
+      }
+      const { product: p, related = [] } = await res.json();
+
+      document.getElementById('breadcrumb').innerHTML = `
+        <a href="/" class="hover:text-[#8c6434]">Home</a><span>/</span>
+        <a href="/shop" class="hover:text-[#8c6434]">Shop</a>
+        ${p.category_name ? `<span>/</span><a href="/shop?category=${encodeURIComponent(p.category_slug)}" class="hover:text-[#8c6434]">${escapeHtml(p.category_name)}</a>` : ''}
+        <span>/</span><span class="text-stone-800 dark:text-stone-200">${escapeHtml(p.name)}</span>`;
+
+      const discount =
+        p.compare_price && Number(p.compare_price) > Number(p.price)
+          ? Math.round(((p.compare_price - p.price) / p.compare_price) * 100)
+          : 0;
+
+      document.getElementById('product-detail').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div class="lg:col-span-6">
+            <div class="relative aspect-square rounded-[2rem] overflow-hidden border border-[#b5894f]/20 bg-[#f4ede3] dark:bg-[#191614] shadow-xl">
+              <img src="${escapeHtml(p.image_url || '/images/prod-serum.jpg')}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover">
+              ${p.badge ? `<span class="absolute top-5 left-5 rounded-full bg-white/92 dark:bg-[#191614]/90 backdrop-blur px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8c6434] dark:text-[#e5c48c]">${escapeHtml(p.badge)}</span>` : ''}
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-6">
+            <div class="space-y-2">
+              <div class="flex items-center gap-3 text-xs uppercase tracking-[0.16em] text-[#b5894f] font-semibold">
+                <span>${escapeHtml(p.category_name || 'KI Essential')}</span>
+                <span>·</span>
+                <span>${escapeHtml(p.volume || '30 ml')}</span>
+              </div>
+              <h1 class="text-4xl sm:text-5xl font-semibold leading-tight">${escapeHtml(p.name)}</h1>
+              <div class="flex items-center gap-2 text-sm">
+                <span class="text-amber-500">★★★★★</span>
+                <span class="font-semibold">${Number(p.rating || 4.8).toFixed(1)}</span>
+                <span class="text-stone-500 dark:text-stone-400">(${p.review_count || 24} verified reviews)</span>
+              </div>
+            </div>
+
+            <div class="flex items-baseline gap-3">
+              <span class="text-3xl font-bold">${formatINR(p.price)}</span>
+              ${p.compare_price && Number(p.compare_price) > Number(p.price) ? `<span class="text-lg text-stone-400 line-through">${formatINR(p.compare_price)}</span><span class="rounded-full bg-[#b5894f]/15 text-[#8c6434] dark:text-[#e5c48c] px-2.5 py-0.5 text-xs font-semibold">Save ${discount}%</span>` : ''}
+            </div>
+
+            <p class="text-stone-600 dark:text-stone-300 leading-relaxed">${escapeHtml(p.description || p.short_description || '')}</p>
+
+            <div class="flex items-center gap-2 text-xs font-medium ${Number(p.stock) > 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-600'}">
+              <span class="w-2 h-2 rounded-full ${Number(p.stock) > 0 ? 'bg-emerald-500' : 'bg-red-500'}"></span>
+              ${Number(p.stock) > 0 ? `In stock (${p.stock} units available) · Ships within 24h` : 'Temporarily out of stock'}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <div class="inline-flex items-center rounded-full border border-stone-900/20 dark:border-white/20 h-12 px-2">
+                <button id="qty-dec" type="button" class="w-9 h-9 text-lg hover:text-[#b5894f] cursor-pointer">−</button>
+                <span id="qty-val" class="w-8 text-center font-semibold">1</span>
+                <button id="qty-inc" type="button" class="w-9 h-9 text-lg hover:text-[#b5894f] cursor-pointer">+</button>
+              </div>
+              <button id="add-btn" type="button" class="ki-btn-primary flex-1 sm:flex-none !px-8 h-12">Add to Bag</button>
+              <button id="buy-now-btn" type="button" class="ki-btn-outline h-12 !px-7">Buy Now</button>
+            </div>
+
+            <div class="space-y-3 pt-4 border-t border-stone-900/10 dark:border-white/10">
+              <details class="ki-card !rounded-2xl p-4" open>
+                <summary class="cursor-pointer font-semibold text-sm flex justify-between items-center">
+                  <span>Key Ingredients (INCI)</span><span class="text-[#b5894f]">+</span>
+                </summary>
+                <p class="mt-2.5 text-sm text-stone-600 dark:text-stone-400 leading-relaxed">${escapeHtml(p.ingredients || 'Clean botanical actives, barrier-supportive humectants, and skin-compatible pH buffers.')}</p>
+              </details>
+              <details class="ki-card !rounded-2xl p-4">
+                <summary class="cursor-pointer font-semibold text-sm flex justify-between items-center">
+                  <span>How to Use</span><span class="text-[#b5894f]">+</span>
+                </summary>
+                <p class="mt-2.5 text-sm text-stone-600 dark:text-stone-400 leading-relaxed">${escapeHtml(p.how_to_use || 'Apply gently onto clean skin morning and evening.')}</p>
+              </details>
+              <details class="ki-card !rounded-2xl p-4">
+                <summary class="cursor-pointer font-semibold text-sm flex justify-between items-center">
+                  <span>Shipping &amp; Returns</span><span class="text-[#b5894f]">+</span>
+                </summary>
+                <p class="mt-2.5 text-sm text-stone-600 dark:text-stone-400 leading-relaxed">Free shipping on orders ₹999+. Easy 7-day replacement for damaged deliveries.</p>
+              </details>
+            </div>
+          </div>
+        </div>`;
+
+      let qty = 1;
+      const qtyVal = document.getElementById('qty-val');
+      document.getElementById('qty-inc').addEventListener('click', () => {
+        qty = Math.min(20, qty + 1);
+        qtyVal.textContent = qty;
+      });
+      document.getElementById('qty-dec').addEventListener('click', () => {
+        qty = Math.max(1, qty - 1);
+        qtyVal.textContent = qty;
+      });
+      document.getElementById('add-btn').addEventListener('click', () => addToCart(p, qty));
+      document.getElementById('buy-now-btn').addEventListener('click', () => {
+        addToCart(p, qty);
+        window.location.href = '/checkout';
+      });
+
+      const relWrap = document.getElementById('related-grid');
+      relWrap.innerHTML = related.map((r, i) => renderProductCard(r, `reveal-delay-${(i % 3) + 1}`)).join('');
+      bindQuickAddButtons(relWrap);
+      initReveals();
+    })();
+  </script>
+</body>
+</html>

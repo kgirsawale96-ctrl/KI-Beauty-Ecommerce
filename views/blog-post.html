@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--SEO_META-->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script>try{if(localStorage.getItem('ki_beauty_theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
+</head>
+<body class="bg-[#fbf8f3] dark:bg-[#100e0d] text-[#1c1917] dark:text-[#f6f1ea] transition-colors duration-300">
+  <!-- Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-1 z-[60] bg-transparent pointer-events-none">
+    <div id="read-progress" class="h-full w-0 bg-gradient-to-r from-[#b5894f] to-[#d7b27b] transition-all duration-100"></div>
+  </div>
+
+  <div id="ki-header"></div>
+
+  <main class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <nav class="text-xs text-stone-500 dark:text-stone-400 mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-[#8c6434]">Home</a><span>/</span>
+      <a href="/blog" class="hover:text-[#8c6434]">Lab Journal</a><span>/</span>
+      <span id="post-crumb" class="text-stone-800 dark:text-stone-200 truncate"></span>
+    </nav>
+
+    <article id="post-wrap" class="animate-pop">
+      <div class="h-12 w-3/4 bg-[#f4ede3] dark:bg-[#191614] rounded-xl animate-pulse mb-4"></div>
+      <div class="aspect-[16/9] bg-[#f4ede3] dark:bg-[#191614] rounded-3xl animate-pulse"></div>
+    </article>
+
+    <!-- Related Technical Articles -->
+    <section class="mt-20 pt-12 border-t border-[#b5894f]/20">
+      <h2 class="text-3xl font-semibold mb-7">Continue Reading</h2>
+      <div id="related-posts" class="grid grid-cols-1 sm:grid-cols-2 gap-6"></div>
+    </section>
+  </main>
+
+  <div id="ki-footer"></div>
+
+  <script src="/js/app.js"></script>
+  <script>
+    (async function () {
+      const { escapeHtml, showToast } = window.KI;
+      const slug = window.location.pathname.split('/').filter(Boolean).pop();
+      const res = await fetch('/api/blogs/' + encodeURIComponent(slug));
+      if (!res.ok) {
+        window.location.replace('/blog');
+        return;
+      }
+      const { blog: b, related = [] } = await res.json();
+      document.getElementById('post-crumb').textContent = b.title;
+
+      const dateStr = new Date(b.published_at).toLocaleDateString('en-IN', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      });
+
+      document.getElementById('post-wrap').innerHTML = `
+        <header class="space-y-4 mb-8">
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#b5894f]">
+            <span class="rounded-full bg-[#b5894f]/12 px-3 py-1">${escapeHtml(b.category)}</span>
+            <span>${escapeHtml(b.read_time)}</span>
+            <span>·</span>
+            <span>${dateStr}</span>
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold leading-[1.08]">${escapeHtml(b.title)}</h1>
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+            <p class="text-sm text-stone-600 dark:text-stone-400">By <strong class="text-stone-900 dark:text-[#fbf8f3]">${escapeHtml(b.author)}</strong></p>
+            <button id="share-article-btn" type="button" class="ki-btn-outline !py-2 !px-4 text-xs">Share Article</button>
+          </div>
+        </header>
+
+        <figure class="mb-10 rounded-[2rem] overflow-hidden border border-[#b5894f]/20 shadow-xl bg-[#f4ede3] dark:bg-[#191614]">
+          <img src="${escapeHtml(b.image_url)}" alt="${escapeHtml(b.title)}" class="w-full h-auto max-h-[520px] object-cover">
+        </figure>
+
+        <div class="prose-ki">${b.content}</div>
+
+        <div class="mt-14 ki-card p-7 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 bg-gradient-to-br from-[#f4ede3] to-white dark:from-[#1d1815] dark:to-[#161311]">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#b5894f] mb-1">Apply the Science</p>
+            <h3 class="text-2xl sm:text-3xl font-semibold">Explore KI Barrier-First Formulations</h3>
+            <p class="text-sm text-stone-600 dark:text-stone-400 mt-1">Dermatologist-tested essentials crafted directly around these lab principles.</p>
+          </div>
+          <a href="/shop" class="ki-btn-primary shrink-0">Shop Collection</a>
+        </div>`;
+
+      document.getElementById('share-article-btn').addEventListener('click', async () => {
+        try {
+          if (navigator.share) {
+            await navigator.share({ title: b.title, url: window.location.href });
+          } else {
+            await navigator.clipboard.writeText(window.location.href);
+            showToast('Article link copied to clipboard!');
+          }
+        } catch {}
+      });
+
+      document.getElementById('related-posts').innerHTML = related
+        .map(
+          (r) => `
+        <a href="/blog/${encodeURIComponent(r.slug)}" class="ki-card overflow-hidden flex flex-col group">
+          <div class="aspect-[16/10] overflow-hidden bg-[#f4ede3] dark:bg-[#211d1a]">
+            <img src="${escapeHtml(r.image_url)}" alt="${escapeHtml(r.title)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+          </div>
+          <div class="p-5">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#b5894f] mb-1">${escapeHtml(r.category)} · ${escapeHtml(r.read_time)}</p>
+            <h3 class="font-serif text-xl font-semibold leading-snug group-hover:text-[#8c6434] dark:group-hover:text-[#e5c48c] transition">${escapeHtml(r.title)}</h3>
+          </div>
+        </a>`
+        )
+        .join('');
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = maxScroll > 0 ? Math.min(100, Math.round((scrollTop / maxScroll) * 100)) : 0;
+        document.getElementById('read-progress').style.width = pct + '%';
+      });
+    })();
+  </script>
+</body>
+</html>

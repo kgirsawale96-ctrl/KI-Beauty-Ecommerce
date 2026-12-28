@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="KI Beauty &amp; Personal Care Logo Mark">
+  <defs>
+    <linearGradient id="kiGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4AF7A"/>
+      <stop offset="50%" stop-color="#B88E56"/>
+      <stop offset="100%" stop-color="#8C6738"/>
+    </linearGradient>
+    <linearGradient id="kiBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1C1917"/>
+      <stop offset="100%" stop-color="#2F2924"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#kiBg)"/>
+  <rect x="5.5" y="5.5" width="53" height="53" rx="13" fill="none" stroke="url(#kiGold)" stroke-width="1.2" opacity="0.65"/>
+  <!-- Architectural K + Botanical I monogram -->
+  <path d="M18 19 H22.4 V30.8 L34.2 19 H39.6 L27.6 30.8 L40.2 45 H34.7 L24.6 33.4 L22.4 35.5 V45 H18 V19 Z" fill="#FBF8F3"/>
+  <rect x="42.2" y="24.5" width="4" height="20.5" rx="1" fill="url(#kiGold)"/>
+  <circle cx="44.2" cy="19.5" r="2.7" fill="url(#kiGold)"/>
+</svg>

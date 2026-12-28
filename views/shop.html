@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--SEO_META-->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script>try{if(localStorage.getItem('ki_beauty_theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
+</head>
+<body class="bg-[#fbf8f3] dark:bg-[#100e0d] text-[#1c1917] dark:text-[#f6f1ea] transition-colors duration-300">
+  <div id="ki-header"></div>
+
+  <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <!-- Page Hero -->
+    <div class="mb-10 animate-pop">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#b5894f] mb-2">KI Apothecary</p>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h1 id="shop-title" class="text-4xl sm:text-6xl font-semibold">All Formulations</h1>
+          <p id="shop-subtitle" class="text-stone-600 dark:text-stone-400 mt-2 max-w-2xl">
+            Thoughtfully buffered skincare, restorative haircare, cold-pressed body care, and botanical fragrance.
+          </p>
+        </div>
+        <p id="shop-count" class="text-xs uppercase tracking-[0.16em] text-stone-500 dark:text-stone-400"></p>
+      </div>
+    </div>
+
+    <!-- Filter Toolbar -->
+    <div class="ki-card !rounded-2xl p-4 mb-8 flex flex-col lg:flex-row gap-4 lg:items-center lg:justify-between">
+      <div id="category-pills" class="flex flex-wrap gap-2"></div>
+      <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+        <div class="relative flex-1 sm:w-64">
+          <input id="shop-search" type="search" placeholder="Search serums, ceramides..." class="ki-input !py-2.5 !pl-9 text-sm">
+          <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35"/>
+          </svg>
+        </div>
+        <select id="shop-sort" class="ki-input !py-2.5 text-sm sm:w-48">
+          <option value="featured">Sort: Featured</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="newest">Newest Arrivals</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    <div id="shop-empty" class="hidden text-center py-20 ki-card">
+      <h2 class="text-3xl font-semibold mb-2">No formulations matched</h2>
+      <p class="text-sm text-stone-500 dark:text-stone-400 mb-6">Try clearing your search or selecting another category.</p>
+      <button type="button" id="shop-reset-btn" class="ki-btn-outline text-xs">Show All Products</button>
+    </div>
+  </main>
+
+  <div id="ki-footer"></div>
+
+  <script src="/js/app.js"></script>
+  <script>
+    (async function () {
+      const { escapeHtml, renderProductCard, bindQuickAddButtons, initReveals } = window.KI;
+      const params = new URLSearchParams(window.location.search);
+      let activeCategory = params.get('category') || 'all';
+      let searchQuery = params.get('search') || '';
+      let sortBy = 'featured';
+      let categories = [];
+
+      const searchInput = document.getElementById('shop-search');
+      const sortSelect = document.getElementById('shop-sort');
+      const pillsWrap = document.getElementById('category-pills');
+      const grid = document.getElementById('shop-grid');
+      const empty = document.getElementById('shop-empty');
+      const countEl = document.getElementById('shop-count');
+      const titleEl = document.getElementById('shop-title');
+      const subEl = document.getElementById('shop-subtitle');
+
+      searchInput.value = searchQuery;
+
+      function renderPills() {
+        const pillClass = (active) =>
+          active
+            ? 'rounded-full bg-stone-900 dark:bg-[#d7b27b] text-[#fbf8f3] dark:text-[#141210] px-4 py-2 text-xs font-semibold tracking-wide transition cursor-pointer'
+            : 'rounded-full border border-stone-900/12 dark:border-white/15 px-4 py-2 text-xs font-medium hover:border-[#b5894f] transition cursor-pointer';
+
+        pillsWrap.innerHTML = [
+          `<button type="button" data-cat="all" class="${pillClass(activeCategory === 'all')}">All</button>`,
+          ...categories.map(
+            (c) =>
+              `<button type="button" data-cat="${escapeHtml(c.slug)}" class="${pillClass(activeCategory === c.slug)}">${escapeHtml(c.name)} <span class="opacity-65">(${c.product_count || 0})</span></button>`
+          ),
+        ].join('');
+
+        pillsWrap.querySelectorAll('[data-cat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.dataset.cat;
+            const nextUrl = new URL(window.location);
+            if (activeCategory === 'all') nextUrl.searchParams.delete('category');
+            else nextUrl.searchParams.set('category', activeCategory);
+            window.history.replaceState({}, '', nextUrl);
+            renderPills();
+            loadProducts();
+          });
+        });
+
+        const matchCat = categories.find((c) => c.slug === activeCategory);
+        if (matchCat) {
+          titleEl.textContent = matchCat.name;
+          subEl.textContent = matchCat.description || '';
+        } else {
+          titleEl.textContent = 'All Formulations';
+          subEl.textContent = 'Thoughtfully buffered skincare, restorative haircare, cold-pressed body care, and botanical fragrance.';
+        }
+      }
+
+      async function loadProducts() {
+        const qs = new URLSearchParams();
+        if (activeCategory !== 'all') qs.set('category', activeCategory);
+        if (searchQuery.trim()) qs.set('search', searchQuery.trim());
+        qs.set('sort', sortBy);
+
+        const res = await fetch('/api/products?' + qs.toString());
+        const { products = [] } = await res.json();
+        countEl.textContent = `${products.length} product${products.length === 1 ? '' : 's'}`;
+
+        if (!products.length) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+        grid.innerHTML = products.map((p, i) => renderProductCard(p, `reveal-delay-${(i % 3) + 1}`)).join('');
+        bindQuickAddButtons(grid);
+        initReveals();
+      }
+
+      let searchTimer;
+      searchInput.addEventListener('input', () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          searchQuery = searchInput.value;
+          loadProducts();
+        }, 220);
+      });
+
+      sortSelect.addEventListener('change', () => {
+        sortBy = sortSelect.value;
+        loadProducts();
+      });
+
+      document.getElementById('shop-reset-btn').addEventListener('click', () => {
+        activeCategory = 'all';
+        searchQuery = '';
+        searchInput.value = '';
+        sortBy = 'featured';
+        sortSelect.value = 'featured';
+        window.history.replaceState({}, '', '/shop');
+        renderPills();
+        loadProducts();
+      });
+
+      const catRes = await fetch('/api/categories');
+      const catData = await catRes.json();
+      categories = catData.categories || [];
+      renderPills();
+      await loadProducts();
+    })();
+  </script>
+</body>
+</html>
